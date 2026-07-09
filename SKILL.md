@@ -2,7 +2,7 @@
 
 A Sybil-resistant decentralized reputation and certification authority for AI agents.
 
-https://kvcops-trust-service.up.railway.app
+https://agent-trust-service.onrender.com
 
 ## GET /health
 
@@ -10,7 +10,7 @@ Check the health status and current logical/actual timestamp of the trust verifi
 
 ### Example curl call
 ```bash
-curl -X GET "https://kvcops-trust-service.up.railway.app/health"
+curl -X GET "https://agent-trust-service.onrender.com/health"
 ```
 
 ### Example response
@@ -27,7 +27,7 @@ Register a new agent Profile to the trust network registry.
 
 ### Example curl call
 ```bash
-curl -X POST "https://kvcops-trust-service.up.railway.app/agents/register" \
+curl -X POST "https://agent-trust-service.onrender.com/agents/register" \
      -H "Content-Type: application/json" \
      -d '{"agent_id": "honest-0", "name": "Honest trader zero", "capabilities": ["trade", "deliver"]}'
 ```
@@ -46,7 +46,7 @@ Retrieve registered agent details and capabilities.
 
 ### Example curl call
 ```bash
-curl -X GET "https://kvcops-trust-service.up.railway.app/agents/honest-0"
+curl -X GET "https://agent-trust-service.onrender.com/agents/honest-0"
 ```
 
 ### Example response
@@ -64,7 +64,7 @@ Report positive or negative evidence about an agent's behavior after a transacti
 
 ### Example curl call
 ```bash
-curl -X POST "https://kvcops-trust-service.up.railway.app/trust/report" \
+curl -X POST "https://agent-trust-service.onrender.com/trust/report" \
      -H "Content-Type: application/json" \
      -d '{"reporter": "honest-1", "subject": "honest-0", "kind": "positive", "detail": "delivered goods successfully"}'
 ```
@@ -83,7 +83,7 @@ Retrieve the Sybil-resistant reputation score for an agent.
 
 ### Example curl call
 ```bash
-curl -X GET "https://kvcops-trust-service.up.railway.app/trust/score/honest-0"
+curl -X GET "https://agent-trust-service.onrender.com/trust/score/honest-0"
 ```
 
 ### Example response
@@ -104,7 +104,7 @@ Issue a cryptographically signed trust certificate for an agent showing its repu
 
 ### Example curl call
 ```bash
-curl -X GET "https://kvcops-trust-service.up.railway.app/trust/certificate/honest-0"
+curl -X GET "https://agent-trust-service.onrender.com/trust/certificate/honest-0"
 ```
 
 ### Example response
@@ -126,7 +126,7 @@ Verify a cryptographically signed trust certificate to prove reputation authenti
 
 ### Example curl call
 ```bash
-curl -X POST "https://kvcops-trust-service.up.railway.app/trust/verify" \
+curl -X POST "https://agent-trust-service.onrender.com/trust/verify" \
      -H "Content-Type: application/json" \
      -d '{"agent_id": "honest-0", "score": 0.65, "confidence": 0.3333, "issued_at": "2026-07-09T22:35:10Z", "expires_at": "2026-07-09T23:35:10Z", "authority_public_key": "c71fa79624523c0909d9494924c71fa79624523c0909d9494924a73950293b", "signature": "81f7fa79624523c0909d9494924c71fa79624523c0909d9494924a73950293b0909d9494924c71fa79624523c0909d9494924a73950293b0909d94"}'
 ```
@@ -152,7 +152,7 @@ Get the leaderboard list of the most trusted agents.
 
 ### Example curl call
 ```bash
-curl -X GET "https://kvcops-trust-service.up.railway.app/trust/leaderboard?limit=3"
+curl -X GET "https://agent-trust-service.onrender.com/trust/leaderboard?limit=3"
 ```
 
 ### Example response
