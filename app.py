@@ -17,10 +17,20 @@ from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
 from cryptography.hazmat.primitives.asymmetric import ed25519
 
+from fastapi.middleware.cors import CORSMiddleware
+
 app = FastAPI(
     title="Agent Trust Verification Service",
     description="A Sybil-resistant decentralized reputation and certification authority for AI agents.",
     version="1.0.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # ---------------------------------------------------------------------------
